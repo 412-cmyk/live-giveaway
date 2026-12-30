@@ -3,43 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12">
-<title>Live Giveaway</title>
+<meta name="theme-color" content="#11112b">
+<title>Giveaway — Live Draw</title>
 <style>
-:root{--bg:#090d12;--panel:#111923;--line:#293445;--text:#f5f7fb;--muted:#9aa8bb;--lime:#c6f36b;--gold:#ffd36a}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 35%,#182431 0%,#0c121a 48%,var(--bg) 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;padding:24px}
-.stage{width:min(100%,980px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.livebar{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px #c6f36b88;display:inline-block}
-.count{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#111923aa}
-.wheelarea{position:relative;width:min(78vw, min(76vh, 720px));aspect-ratio:1;margin:4px auto 0;}
-#wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 38px #0009)}
-.pointer{position:absolute;z-index:2;left:50%;top:-3px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:38px solid var(--gold);filter:drop-shadow(0 3px 5px #0009)}
-.hub{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:15%;height:15%;border-radius:50%;background:linear-gradient(145deg,#fff,#9ca9ba);border:7px solid #263140;box-shadow:0 4px 18px #000a}
-.winner{width:min(100%,560px);min-height:88px;text-align:center;border:1px solid #46583d;background:linear-gradient(145deg,#17231b,#111923);border-radius:16px;padding:15px 20px;box-shadow:0 10px 32px #0005}
-.winner small{display:block;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.winner strong{display:block;margin-top:6px;font-size:clamp(20px,4vw,30px);letter-spacing:-.03em;overflow-wrap:anywhere}
-.status{min-height:18px;text-align:center;color:var(--muted);font-size:12px}
-.error{display:none;width:min(100%,680px);border:1px solid #754747;background:#291a20;color:#ffc4c4;border-radius:12px;padding:12px 15px;text-align:center;font-size:13px;line-height:1.5}
-@media(max-width:600px){body{padding:18px 12px}.stage{gap:14px}.wheelarea{width:min(94vw,68vh)}.hub{border-width:5px}}
+:root{--bg:#101027;--panel:#1b1b3c;--line:#41416b;--text:#fff;--muted:#c0c0df;--pink:#ff6b9a;--yellow:#ffd166;--cyan:#65e6e0;--purple:#a78bfa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;overflow-x:hidden;padding:34px 18px 46px;background:radial-gradient(ellipse at 12% 8%,#4c236b 0,transparent 34%),radial-gradient(ellipse at 90% 18%,#154e68 0,transparent 32%),linear-gradient(145deg,#101027,#171333 55%,#101b35)}
+.stage{width:min(100%,1040px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}
+.top{width:100%;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff10;color:#f5d9ff;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.spark{color:var(--yellow);font-size:15px}.headline{margin:14px 0 6px;font-size:clamp(32px,6vw,58px);line-height:1.02;letter-spacing:-.055em;font-weight:950}.headline span{background:linear-gradient(90deg,var(--yellow),var(--pink),#c3a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{margin:0;color:var(--muted);font-size:14px}
+.countdown{width:min(100%,650px);padding:17px 18px 16px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(125deg,#ffffff16,#ffffff08);box-shadow:0 18px 50px #0003;text-align:center}.count-label{color:#f7d9ff;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.timer{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);margin:12px 0 8px}.timeunit{min-width:58px}.timeunit b{display:block;font-size:clamp(26px,5vw,42px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.timeunit span{display:block;margin-top:7px;color:#bfc0df;font-size:9px;font-weight:800;letter-spacing:.13em}.drawdate{font-size:13px;color:#e4dcff}.drawdate strong{color:var(--yellow)}
+.info{width:min(100%,700px);display:flex;align-items:flex-start;gap:11px;padding:13px 16px;border:1px solid #ffd16666;border-radius:15px;background:#ffd16613;color:#fff0c3;font-size:13px;line-height:1.5}.info .icon{font-size:18px;line-height:1.2}.livebar{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;color:#c4c4e1;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:#67f2bb;box-shadow:0 0 14px #67f2bb99;display:inline-block}.count{border:1px solid #ffffff35;border-radius:999px;padding:6px 12px;background:#ffffff12;color:#fff}
+.wheelarea{position:relative;width:min(78vw,min(66vh,650px));aspect-ratio:1;margin:0 auto}.wheelarea:before{content:"";position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 20deg,#ff6b9a,#ffd166,#65e6e0,#a78bfa,#ff6b9a);filter:blur(24px);opacity:.35}#wheel{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 20px 34px #0008)}.pointer{position:absolute;z-index:2;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:40px solid var(--yellow);filter:drop-shadow(0 4px 5px #0008)}.hub{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:15%;height:15%;border-radius:50%;background:linear-gradient(145deg,#fff,#d4c8ff);border:7px solid #28234a;box-shadow:0 4px 20px #000a}
+.winner{width:min(100%,620px);min-height:96px;text-align:center;border:1px solid #ffffff35;background:linear-gradient(120deg,#28204c,#1b3450);border-radius:19px;padding:17px 20px;box-shadow:0 12px 35px #0004}.winner small{display:block;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.winner strong{display:block;margin-top:7px;font-size:clamp(20px,4vw,31px);letter-spacing:-.03em;overflow-wrap:anywhere}.status{min-height:18px;text-align:center;color:#b9b9d6;font-size:11px}.error{display:none;width:min(100%,680px);border:1px solid #ff8d9c88;background:#4b2032;color:#ffd5dc;border-radius:12px;padding:12px 15px;text-align:center;font-size:13px;line-height:1.5}.foot{color:#9696bc;font-size:11px;text-align:center}
+@media(max-width:600px){body{padding:24px 12px 34px}.stage{gap:15px}.wheelarea{width:min(94vw,62vh)}.hub{border-width:5px}.countdown{padding:15px 10px}.timeunit{min-width:48px}}
+@media(prefers-reduced-motion:no-preference){.dot{animation:pulse 1.7s infinite}@keyframes pulse{50%{opacity:.45;box-shadow:0 0 3px #67f2bb55}}}
 </style>
 </head>
 <body>
 <main class="stage">
+  <header class="top">
+    <div class="eyebrow"><span class="spark">✦</span> Something exciting is coming <span class="spark">✦</span></div>
+    <h1 class="headline">THE <span>GIVEAWAY</span></h1>
+    <p class="sub">Every entry gets a place on the wheel. Stay tuned for the live draw!</p>
+  </header>
+  <section class="countdown" aria-label="Countdown to giveaway draw">
+    <div class="count-label">The draw starts in</div>
+    <div class="timer" aria-live="off">
+      <div class="timeunit"><b id="days">—</b><span>DAYS</span></div>
+      <div class="timeunit"><b id="hours">—</b><span>HOURS</span></div>
+      <div class="timeunit"><b id="minutes">—</b><span>MINUTES</span></div>
+      <div class="timeunit"><b id="seconds">—</b><span>SECONDS</span></div>
+    </div>
+    <div class="drawdate">Sunday, <strong>3 January 2027</strong> · <strong>1:30 PM IST</strong></div>
+  </section>
+  <aside class="info"><span class="icon">⏳</span><span><strong>Just submitted your entry?</strong> It can take up to <strong>5 minutes</strong> for your name to appear on the wheel. Please wait a little and check back before submitting again.</span></aside>
   <div class="livebar"><span class="dot"></span><span id="status">Connecting…</span><span class="count"><b id="entryCount">—</b> ENTRIES</span></div>
   <div class="wheelarea"><div class="pointer"></div><canvas id="wheel" width="1000" height="1000" aria-label="Live giveaway wheel"></canvas><div class="hub"></div></div>
   <section class="winner" aria-live="polite"><small id="winnerLabel">LATEST WINNER</small><strong id="winnerName">The draw has not started</strong></section>
   <div class="error" id="error"></div>
+  <div class="foot">Good luck, and thanks for taking part ✨</div>
 </main>
+<script>
+(() => {
+  // 1:30 PM IST on 3 January 2027 = 08:00 UTC.
+  const target = Date.UTC(2027, 0, 3, 8, 0, 0);
+  const pad = n => String(n).padStart(2, '0');
+  function updateCountdown(){
+    let remaining = Math.max(0, target - Date.now());
+    const d = Math.floor(remaining / 86400000); remaining %= 86400000;
+    const h = Math.floor(remaining / 3600000); remaining %= 3600000;
+    const m = Math.floor(remaining / 60000); const s = Math.floor((remaining % 60000) / 1000);
+    document.getElementById('days').textContent = d;
+    document.getElementById('hours').textContent = pad(h);
+    document.getElementById('minutes').textContent = pad(m);
+    document.getElementById('seconds').textContent = pad(s);
+    if (Date.now() >= target) document.querySelector('.count-label').textContent = 'The giveaway draw is underway';
+  }
+  updateCountdown(); setInterval(updateCountdown, 1000);
+})();
+</script>
 <script src="config.js"></script>
 <script>
 (() => {
   const CFG = window.GIVEAWAY_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const palette = ['#c6f36b','#76d8c5','#f3ca70','#8ca8f5','#ef9faf','#b9a0f6','#f0aa72','#70c8ed','#e5e8a3','#8bd0a0'];
+  const palette = ['#ff6b9a','#ffd166','#65e6e0','#a78bfa','#ff9f68','#8bd8ff','#f7a8d8','#9be7a5','#c4a1ff','#ffe08a'];
   let entries = [], winners = [], shownWinnerKeys = new Set(), rotation = 0, queue = Promise.resolve();
+  let spinAnimation = null, lastAnimationTime = 0;
+  const TWO_PI = Math.PI * 2;
+  const IDLE_ROTATION_SPEED = 0.22; // radians per second: one gentle revolution about every 29 seconds
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function parseCsv(text){
     const rows=[];let row=[],cell='',quoted=false;
@@ -63,25 +96,50 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:center;ove
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function drawWheel(list){
-    const c=$('wheel'),ctx=c.getContext('2d'),N=Math.max(1,list.length),cx=500,cy=500,r=470,step=2*Math.PI/N;
+    const c=$('wheel'),ctx=c.getContext('2d');
+    // Show a colourful placeholder wheel before the first participant joins.
+    const labels = list.length ? list : ['JOIN THE GIVEAWAY','GOOD LUCK','SPIN TO WIN','JOIN THE GIVEAWAY','GOOD LUCK','SPIN TO WIN','JOIN THE GIVEAWAY','GOOD LUCK','SPIN TO WIN','JOIN THE GIVEAWAY','GOOD LUCK','SPIN TO WIN'];
+    const N=labels.length,cx=500,cy=500,r=470,step=TWO_PI/N;
     ctx.clearRect(0,0,1000,1000);ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
     for(let i=0;i<N;i++){
       const a=i*step;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,a,a+step);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.lineWidth=Math.min(4,Math.max(1,100/N));ctx.strokeStyle='#101720';ctx.stroke();
       if(N<=72||(N<=130&&i%2===0)){
         ctx.save();ctx.rotate(a+step/2);ctx.translate(r*.77,0);ctx.rotate(Math.PI/2);ctx.fillStyle='#111720';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${Math.max(11,Math.min(22,520/N))}px Arial`;
-        let label=String(list[i]||'');const max=Math.max(6,Math.floor(20-Math.log2(N)*1.5));if(label.length>max)label=label.slice(0,max-1)+'…';ctx.fillText(label,0,0);ctx.restore();
+        let label=String(labels[i]||'');const max=Math.max(6,Math.floor(20-Math.log2(N)*1.5));if(label.length>max)label=label.slice(0,max-1)+'…';ctx.fillText(label,0,0);ctx.restore();
       }
     }
     ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.lineWidth=12;ctx.strokeStyle='#f2f5fa';ctx.stroke();ctx.restore();
   }
   function spinTo(index,name){
     return new Promise(resolve=>{
-      const n=Math.max(1,entries.length),step=2*Math.PI/n,desired=-Math.PI/2-(index+.5)*step;
-      const delta=((desired-rotation)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),start=rotation,target=rotation+delta+Math.PI*2*6,t0=performance.now(),duration=4800;
-      function frame(now){const p=Math.min(1,(now-t0)/duration),ease=1-Math.pow(1-p,4);rotation=start+(target-start)*ease;drawWheel(entries);if(p<1)requestAnimationFrame(frame);else{$('winnerLabel').textContent='JUST ANNOUNCED';$('winnerName').textContent=name;resolve();}}
-      requestAnimationFrame(frame);
+      const n=Math.max(1,entries.length),step=TWO_PI/n,desired=-Math.PI/2-(index+.5)*step;
+      const delta=((desired-rotation)%TWO_PI+TWO_PI)%TWO_PI;
+      spinAnimation={start:rotation,target:rotation+delta+TWO_PI*6,t0:performance.now(),duration:4800,name,resolve};
     });
   }
+  // Keep the wheel gently rotating between announcements. Winner spins use the
+  // same animation loop, so the pointer and wheel stay perfectly in sync.
+  function animateWheel(now){
+    if(!lastAnimationTime) lastAnimationTime=now;
+    const dt=Math.min(0.05,Math.max(0,(now-lastAnimationTime)/1000));
+    lastAnimationTime=now;
+    if(spinAnimation){
+      const a=spinAnimation,p=Math.min(1,(now-a.t0)/a.duration),ease=1-Math.pow(1-p,4);
+      rotation=a.start+(a.target-a.start)*ease;
+      if(p>=1){
+        rotation=((a.target%TWO_PI)+TWO_PI)%TWO_PI;
+        spinAnimation=null;
+        $('winnerLabel').textContent='JUST ANNOUNCED';
+        $('winnerName').textContent=a.name;
+        a.resolve();
+      }
+    }else if(!reduceMotion){
+      rotation=(rotation+IDLE_ROTATION_SPEED*dt)%TWO_PI;
+    }
+    drawWheel(entries);
+    requestAnimationFrame(animateWheel);
+  }
+  requestAnimationFrame(animateWheel);
   function isNameHeader(value){
     const label=String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[*:]/g,'').trim();
     return ['name','first name','full name','participant','participant name','display name','respondent','respondent name','your name','first name (required)','full name (required)'].includes(label);
@@ -111,5 +169,8 @@ body{min-height:100vh;display:flex;align-items:center;justify-content:center;ove
   refresh(true);setInterval(()=>refresh(false),Math.max(10000,Number(CFG.refreshMs)||20000));
 })();
 </script>
+
+
+
 </body>
 </html>
